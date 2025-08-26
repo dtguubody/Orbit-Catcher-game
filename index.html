@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Orbit Catcher — 3D 静态网页游戏</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- three.js from CDN -->
+  <script src="https://unpkg.com/three@0.154.0/build/three.min.js"></script>
+  <!-- optional: GLTFLoader if you want to extend later -->
+</head>
+<body>
+  <div id="ui">
+    <div id="title">Orbit Catcher</div>
+    <div id="hud">
+      <div id="score">分数: <span>0</span></div>
+      <div id="best">最好: <span>0</span></div>
+      <button id="fullscreen">全屏</button>
+    </div>
+    <div id="overlay" class="visible">
+      <h1>Orbit Catcher</h1>
+      <p>在无限的轨道中飞行，收集发光的能量球。<br>上下或倾斜设备控制 —— 或使用 WASD / 方向键。</p>
+      <div class="controls">
+        <button id="start">开始游戏</button>
+        <button id="how">说明</button>
+      </div>
+      <div id="leaderboardBox">
+        <h3>排行榜</h3>
+        <ol id="leaderboard"></ol>
+      </div>
+      <small>可部署的静态网页。打包内含所有源文件。</small>
+    </div>
+
+    <div id="howPanel" class="panel hidden">
+      <h2>游戏说明</h2>
+      <ul>
+        <li>收集发光球 +1 分。避免撞上障碍物（-1 或结束，取决于难度）。</li>
+        <li>游戏会随着时间变快并生成更多轨道与障碍。</li>
+        <li>触屏设备：屏幕左侧控制移动，右侧移动视角。也支持陀螺仪。</li>
+      </ul>
+      <button id="closeHow">返回</button>
+    </div>
+  </div>
+
+  <div id="touchControls" class="hidden">
+    <div id="leftStick" class="stick"></div>
+    <div id="rightStick" class="stick"></div>
+  </div>
+
+  <canvas id="game"></canvas>
+
+  <script src="main.js"></script>
+</body>
+</html>
